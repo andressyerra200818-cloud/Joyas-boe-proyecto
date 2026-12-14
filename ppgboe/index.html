@@ -1,0 +1,232 @@
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyería Boe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Fondo menu -->
+    <div id="overlay" class="overlay" onclick="cerrarMenu()"></div>
+
+    <!-- Menu -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Joyería Bigotes</h3>
+            <button id="btn-cerrar" class="btn-cerrar">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+            <button onclick="filtrarCategoria('todos')">Toda la Colección</button>
+            <button onclick="filtrarCategoria('anillos')">Anillos</button>
+            <button onclick="filtrarCategoria('collares')">Collares</button>
+            <button onclick="filtrarCategoria('pendientes')">Pendientes</button>
+            <button onclick="filtrarCategoria('relojes')">Relojes</button>
+            <button onclick="filtrarCategoria('reparaciones')">Servicio de Reparaciones</button>
+        </nav>
+    </aside>
+
+    <!-- Barra Superior-->
+    <header class="top-header">
+        <div class="logo-area">
+         
+            <!-- LogoImagen / CAMBIAR -->
+            <img src="https://instagram.fbog3-3.fna.fbcdn.net/v/t51.82787-19/705387978_18105788722852688_856588362875556592_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GMpdCypQMzRxHlNAAPBS7t_TNuMLbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=QdPjqHr2Zw0Q7kNvwFBnapH&_nc_oc=Adoy-xJC9hdn_JQjN3hTcRR3lvE4CaOBE-gBhzbujQR1hJpReHBJYOaw9JRPhPKIfLg&_nc_zt=24&_nc_ht=instagram.fbog3-3.fna&_nc_gid=rp2rqdhcN_SX81-0qtfy0A&_nc_ss=7bbaf&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVZdcecKckIL0Jxcasc5sb1XZsx7NnwSK53GN4EpLyAhw&oe=6B190762" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+            <h1>Joyería Bigotes <span>Oro y Esmeralda</span></h1>
+        </div>
+        <div class="user-profile">
+        
+            <!-- Foto de Perfil            -->
+        
+            <img src="https://via.placeholder.com/36/1a362d/ffffff?text=U" alt="Perfil" class="avatar-img">
+        </div>
+    </header>
+
+    <!-- Barra -->
+    <nav class="green-navbar">
+        <div class="nav-left">
+            <button id="btn-abrir-menu" class="btn-menu-trigger">☰ MENÚ</button>
+            <span class="divider">|</span>
+            <ul class="nav-links">
+                <li><a href="#piezas" onclick="filtrarCategoria('anillos')">ANILLOS</a></li>
+                <li><a href="#piezas" onclick="filtrarCategoria('collares')">COLLARES</a></li>
+                <li><a href="#piezas" onclick="filtrarCategoria('pendientes')">PENDIENTES</a></li>
+                <li><a href="#piezas" onclick="filtrarCategoria('relojes')">RELOJES</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            ARTESANÍA DE EXCELENCIA
+        </div>
+    </nav>
+
+    <!-- Herramientas -->
+    <section class="search-bar-section">
+        <button class="btn-filtrar" onclick="abrirMenu()">▼ FILTRAR</button>
+        
+        <div class="search-input-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="input-buscador" placeholder="Buscar esmeraldas, oro..." onkeyup="buscarProducto()">
+        </div>
+
+        <button class="btn-carrito" onclick="alert('Carrito de compras JoyaBOE')">
+            🛒 <span id="contador-carrito" class="cart-badge">0</span>
+        </button>
+    </section>
+
+    <!-- BANNER  -->
+    <section class="hero-banner">
+         <!-- Remplazar    banner     -->
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80" alt="Colección Imperial" class="hero-img">
+        
+        <div class="hero-overlay">
+            <h2>Colección <span>Imperial</span></h2>
+            <p>ESMERALDAS COLOMBIANAS DE PUREZA EXCEPCIONAL</p>
+            <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <main id="piezas" class="products-section">
+        <div class="section-header">
+            <h3>Nuestras Piezas <span>Exclusivas</span></h3>
+            <a href="#piezas" onclick="filtrarCategoria('todos')" class="ver-todo">VER TODA LA COLECCIÓN</a>
+        </div>
+
+        <div id="grid-productos" class="products-grid">
+            
+            <!-- Producto 1 -->
+            <div class="product-card" data-categoria="anillos" data-nombre="Emerald Imperial">
+                <div class="img-box">
+             
+                     <!-- Remplazar         -->
+                
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80" alt="Emerald Imperial">
+                </div>
+                <div class="card-info">
+                    <h4>Emerald Imperial</h4>
+                    <p class="desc">DESCRIPCIÓN CORTA DE ORO 18K</p>
+                    <p class="price">$ 2.450.000 COP</p>
+                    <button class="btn-agregar" onclick="agregarAlCarrito()">AGREGAR</button>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card" data-categoria="collares" data-nombre="Gold Emerald">
+                <div class="img-box">
+                    <!-- Remplazar         -->
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" alt="Gold Emerald">
+                </div>
+                <div class="card-info">
+                    <h4>Gold Emerald</h4>
+                    <p class="desc">DESCRIPCIÓN CORTA DE ORO 18K</p>
+                    <p class="price">$ 1.890.000 COP</p>
+                    <button class="btn-agregar" onclick="agregarAlCarrito()">AGREGAR</button>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card" data-categoria="collares" data-nombre="Luxury Emerald">
+                <div class="img-box">
+                    
+                    <!-- Remplazar         -->
+                   
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrV1sDJ2RWBTIm5_uHKMq2sLYlMSeP2nU7zseuubOQLQ&s=10" alt="Luxury Emerald">
+                </div>
+                <div class="card-info">
+                    <h4>emerald love</h4>
+                    <p class="desc">DESCRIPCIÓN CORTA DE ORO 18K</p>
+                    <p class="price">$ 3.200.000 COP</p>
+                    <button class="btn-agregar" onclick="agregarAlCarrito()">AGREGAR</button>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card" data-categoria="pendientes" data-nombre="Emerald Drop">
+                <div class="img-box">
+                    <!-- Remplazar          -->
+
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0_hfl01i20_h9YGmQVZO3TUUXJat7eivDiQT-aPWYSg&s=10" alt="Emerald Drop">
+                </div>
+                <div class="card-info">
+                    <h4> Lucky Emerald</h4>
+                    <p class="desc">DESCRIPCIÓN CORTA DE ORO 18K</p>
+                    <p class="price">$ 2.100.000 COP</p>
+                    <button class="btn-agregar" onclick="agregarAlCarrito()">AGREGAR</button>
+                </div>
+            </div>
+<!-- Producto 5 -->
+            <div class="product-card" data-categoria="relojes" data-nombre="Gold Emerald Watch">
+                <div class="img-box">
+                    
+                    <!--REMPLAZAR IMAGENES X ALGO REAL  -->
+                    
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0ES1mD8i4w_mFKWwwOgZCus8PdDZG6crwRFPmcY5GCw&s=10" alt="Gold Emerald Watch">
+                </div>
+                <div class="card-info">
+                    <h4>Golden Colombia</h4>
+                    <p class="desc">DESCRIPCIÓN CORTA DE ORO 18K</p>
+                    <p class="price">$ 4.500.000 COP</p>
+                    <button class="btn-agregar" onclick="agregarAlCarrito()">AGREGAR</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h4>💎 Joyería Bigotes</h4>
+                <p>Artesanía de lujo en oro y esmeraldas.<br>Exclusividad y elegancia atemporal para los momentos más especiales de su vida.</p>
+            </div>
+
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h5>COLECCIONES</h5>
+                    <ul>
+                        <li><a href="#piezas" onclick="filtrarCategoria('anillos')">Anillos</a></li>
+                        <li><a href="#piezas" onclick="filtrarCategoria('collares')">Collares</a></li>
+                        <li><a href="#piezas" onclick="filtrarCategoria('pendientes')">Pendientes</a></li>
+                        <li><a href="#piezas" onclick="filtrarCategoria('relojes')">Pulseras</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>INFORMACIÓN</h5>
+                    <ul>
+                        <li><a href="#">Sobre nosotros</a></li>
+                        <li><a href="#">Autenticidad</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>SOCIAL</h5>
+                    <div class="social-icons">
+                        <span>📷</span> <span>📘</span> <span>🐦</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Joyería Bigotes Oro y Esmeralda. Todos los derechos reservados.</p>
+            <div class="legal-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+    <a href="https://wa.me/573132700671?text=Hola%20Joyería%20Bigotes,%20me%20interesa%20una%20pieza" target="_blank" class="whatsapp-float" title="Atención 24/7 por WhatsApp">
+        💬
+    </a>
+    <script src="js/main.js"></script>
+</body>
+</html>

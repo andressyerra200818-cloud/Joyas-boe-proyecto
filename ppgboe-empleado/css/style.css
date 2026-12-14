@@ -1,0 +1,266 @@
+/* Reinicio básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121514; /* Fondo negro carbón igual a la tienda */
+    color: #f4f4f2;
+}
+
+.contenedor {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Barra lateral */
+.sidebar {
+    width: 250px;
+    background-color: #171b19;
+    border-right: 1px solid #2a302d;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2a302d;
+}
+
+.logo h2 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #10b981; /* Verde esmeralda */
+}
+
+.badge-rol {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    font-size: 12px;
+    border: 1px solid #c5a059; /* Borde dorado sutil como el botón FILTRAR */
+    color: #c5a059;
+    border-radius: 4px;
+}
+
+/* Botones del menú lateral */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.btn-menu {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #d1d5db;
+    padding: 13px 15px;
+    text-align: left;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-menu:hover {
+    background-color: #222825;
+    color: #ffffff;
+}
+
+.btn-menu.activo {
+    background-color: #0e6245; /* Verde esmeralda institucional */
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Botón inferior para cambiar entre Admin y Empleado */
+.pie-sidebar {
+    padding-top: 15px;
+    border-top: 1px solid #2a302d;
+}
+
+.btn-cambiar {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #c5a059;
+    color: #c5a059;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.btn-cambiar:hover {
+    background-color: #c5a059;
+    color: #121514;
+    font-weight: bold;
+}
+
+/* Área principal */
+.contenido {
+    flex: 1;
+    padding: 35px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #ffffff;
+}
+
+h1 span {
+    color: #10b981;
+}
+
+.subtitulo {
+    margin: 30px 0 15px 0;
+    font-size: 18px;
+    color: #c5a059;
+}
+
+/* Control de pantallas */
+.seccion {
+    display: none;
+}
+
+.seccion.activa {
+    display: block;
+}
+
+/* Tarjetas de resumen */
+.tarjetas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.tarjeta {
+    background-color: #1a1e1c;
+    padding: 25px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid #2a302d;
+    border-left: 4px solid #0e6245;
+}
+
+.tarjeta h3 {
+    font-size: 13px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Cajas, formularios e inputs oscuros */
+.caja-oscura {
+    background-color: #1a1e1c;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #2a302d;
+}
+
+.formulario-inline {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.formulario-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 420px;
+}
+
+input, select {
+    padding: 11px;
+    background-color: #121514;
+    border: 1px solid #374151;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #0e6245;
+}
+
+/* Botones de acción */
+.btn-primario {
+    background-color: #0e6245;
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-primario:hover {
+    background-color: #137a57;
+}
+
+.btn-eliminar {
+    background-color: #7f1d1d;
+    color: #fecaca;
+    border: 1px solid #991b1b;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Tablas elegantes */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1a1e1c;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #2a302d;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #2a302d;
+}
+
+th {
+    background-color: #0e6245; /* Encabezado verde esmeralda como tu barra de categorías */
+    color: #ffffff;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+tr:hover {
+    background-color: #222825;
+}
+
+.mensaje-exito {
+    margin-top: 15px;
+    color: #34d399;
+    font-weight: bold;
+}

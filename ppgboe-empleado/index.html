@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyería Bigotes - Empleado</title>
+    <link rel="stylesheet" href="css/style.css">
+    <a href="../ppgboe-admin/index.html" class="btn-cambiar">Cambiar a Admin</a>
+</head>
+<body>
+
+    <div class="contenedor">
+        <!-- Menú lateral -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Bigotes <span>Oro y Esmeralda</span></h2>
+                <span class="badge-rol">Panel Empleado</span>
+            </div>
+            
+            <nav class="menu">
+                <button class="btn-menu activo" data-seccion="registrar-venta">Registrar Venta</button>
+                <button class="btn-menu" data-seccion="consultar-catalogo">Consultar Catálogo</button>
+                <button class="btn-menu" data-seccion="clientes">Clientes</button>
+            </nav>
+
+            <div class="pie-sidebar">
+                <a href="admin.html" class="btn-cambiar">Cambiar a Admin</a>
+            </div>
+        </aside>
+
+        <!--Contenido dinámico-->
+        <main class="contenido">
+
+            <!--REGISTRAR VENTA-->
+            <section id="registrar-venta" class="seccion activa">
+                <h1>Registrar <span>Venta</span></h1>
+                
+                <div class="caja-oscura">
+                    <form id="form-venta" class="formulario-vertical">
+                        <label>Cliente:</label>
+                        <input type="text" id="venta-cliente" placeholder="Nombre del cliente" required>
+
+                        <label>Seleccionar Pieza:</label>
+                        <select id="venta-joya" required>
+                            <option value="Anillo Esmeralda Imperial|1850000">Anillo Esmeralda Imperial - $ 1.850.000</option>
+                            <option value="Collar Lágrima Verde|920000">Collar Lágrima Verde - $ 920.000</option>
+                            <option value="Pendientes Oro 18k|650000">Pendientes Oro 18k - $ 650.000</option>
+                            <option value="Reloj Clásico Esmeralda|2400000">Reloj Clásico Esmeralda - $ 2.400.000</option>
+                        </select>
+
+                        <label>Cantidad:</label>
+                        <input type="number" id="venta-cantidad" value="1" min="1" required>
+
+                        <button type="submit" class="btn-primario">Confirmar Venta</button>
+                    </form>
+                    <p id="mensaje-venta" class="mensaje-exito"></p>
+                </div>
+
+                <h2 class="subtitulo">Historial de Ventas del Turno</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Pieza</th>
+                            <th>Cant.</th>
+                            <th>Total (COP)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-ventas">
+                        <tr>
+                            <td>Camila Restrepo</td>
+                            <td>Collar Lágrima Verde</td>
+                            <td>1</td>
+                            <td>$ 920.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!--ONSULTAR CATÁLOGO -->
+            <section id="consultar-catalogo" class="seccion">
+                <h1>Consultar <span>Catálogo</span></h1>
+                
+                <!-- Buscador y filtro por categoría como en la tienda -->
+                <div class="formulario-inline">
+                    <input type="text" id="buscar-joya" placeholder="Buscar esmeraldas, oro...">
+                    <select id="filtro-categoria">
+                        <option value="todas">Todas las categorías</option>
+                        <option value="Anillos">Anillos</option>
+                        <option value="Collares">Collares</option>
+                        <option value="Pendientes">Pendientes</option>
+                        <option value="Relojes">Relojes</option>
+                    </select>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pieza</th>
+                            <th>Categoría</th>
+                            <th>Material</th>
+                            <th>Precio (COP)</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-catalogo">
+                        <tr>
+                            <td>Anillo Esmeralda Imperial</td>
+                            <td>Anillos</td>
+                            <td>Oro 18k y Esmeralda</td>
+                            <td>$ 1.850.000</td>
+                            <td>4 disp.</td>
+                        </tr>
+                        <tr>
+                            <td>Collar Lágrima Verde</td>
+                            <td>Collares</td>
+                            <td>Oro 18k</td>
+                            <td>$ 920.000</td>
+                            <td>6 disp.</td>
+                        </tr>
+                        <tr>
+                            <td>Pendientes Corte Gota</td>
+                            <td>Pendientes</td>
+                            <td>Oro Blanco</td>
+                            <td>$ 650.000</td>
+                            <td>3 disp.</td>
+                        </tr>
+                        <tr>
+                            <td>Reloj Edición Muzo</td>
+                            <td>Relojes</td>
+                            <td>Acero y Esmeralda</td>
+                            <td>$ 2.400.000</td>
+                            <td>2 disp.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!--CLIENTES-->
+            <section id="clientes" class="seccion">
+                <h1>Directorio de <span>Clientes</span></h1>
+
+                <form id="form-cliente" class="formulario-inline">
+                    <input type="text" id="cliente-nombre" placeholder="Nombre completo" required>
+                    <input type="text" id="cliente-tel" placeholder="Teléfono" required>
+                    <input type="text" id="cliente-ciudad" placeholder="Ciudad" required>
+                    <button type="submit" class="btn-primario">Agregar Cliente</button>
+                </form>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Teléfono</th>
+                            <th>Ciudad</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-clientes">
+                        <tr>
+                            <td>Camila Restrepo</td>
+                            <td>310 456 7890</td>
+                            <td>Bogotá</td>
+                            <td><button class="btn-eliminar" onclick="this.closest('tr').remove()">Eliminar</button></td>
+                        </tr>
+                        <tr>
+                            <td>Julián Mendoza</td>
+                            <td>320 987 6543</td>
+                            <td>Funza</td>
+                            <td><button class="btn-eliminar" onclick="this.closest('tr').remove()">Eliminar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+<script src="js/main.js"></script>
+    <script src="empleado.js"></script>
+</body>
+</html>

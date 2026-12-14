@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyería Bigotes - Administrador</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <!-- Menú lateral -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Bigotes <span>Oro y Esmeralda</span></h2>
+                <span class="badge-rol">Administrador</span>
+            </div>
+            
+            <nav class="menu">
+                <button class="btn-menu activo" data-seccion="resumen">Resumen General</button>
+                <button class="btn-menu" data-seccion="inventario">Inventario</button>
+                <button class="btn-menu" data-seccion="empleados">Empleados</button>
+            </nav>
+
+            <!-- Enlace hacia la carpeta empleado -->
+            <div class="pie-sidebar">
+                <a href="../ppgboe-empleado/index.html" class="btn-cambiar">Cambiar a Empleado</a>
+            </div>
+        </aside>
+
+        <!--Contenido principal-->
+        <main class="contenido">
+
+            <!-- APARTADO 1: RESUMEN GENERAL -->
+            <section id="resumen" class="seccion activa">
+                <h1>Panel <span>Administrativo</span></h1>
+                
+                <!-- Tarjetas superiores -->
+                <div class="tarjetas">
+                    <div class="tarjeta">
+                        <h3>Ventas del Mes</h3>
+                        <p>$ 18.450.000</p>
+                    </div>
+                    <div class="tarjeta">
+                        <h3>Asesores Activos</h3>
+                        <p id="conteo-emp">2</p>
+                    </div>
+                </div>
+
+                <!-- Tabla de Ventas y Stock Restante por Producto -->
+                <h2 class="subtitulo">Resumen de Ventas y Stock por Producto</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre del Producto</th>
+                            <th>Ventas Realizadas</th>
+                            <th>Stock Restante</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-resumen-stock">
+                        <tr>
+                            <td>Anillo Esmeralda Imperial</td>
+                            <td>12 unidades</td>
+                            <td>4 disp.</td>
+                        </tr>
+                        <tr>
+                            <td>Collar Lágrima Verde</td>
+                            <td>19 unidades</td>
+                            <td>6 disp.</td>
+                        </tr>
+                        <tr>
+                            <td>Reloj Edición Muzo</td>
+                            <td>5 unidades</td>
+                            <td>2 disp.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!--INVENTARIO-->
+            <section id="inventario" class="seccion">
+                <h1>Gestión de <span>Inventario</span></h1>
+                
+                <form id="form-joya" class="formulario-inline">
+                    <input type="text" id="joya-nombre" placeholder="Nombre de la pieza" required>
+                    <select id="joya-cat">
+                        <option value="Anillos">Anillos</option>
+                        <option value="Collares">Collares</option>
+                        <option value="Pendientes">Pendientes</option>
+                        <option value="Relojes">Relojes</option>
+                    </select>
+                    <input type="number" id="joya-precio" placeholder="Precio COP" required>
+                    <button type="submit" class="btn-primario">Agregar Pieza</button>
+                </form>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pieza</th>
+                            <th>Categoría</th>
+                            <th>Precio (COP)</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-joyas">
+                        <tr>
+                            <td>Anillo Esmeralda Imperial</td>
+                            <td>Anillos</td>
+                            <td>$ 1.850.000</td>
+                            <td><button class="btn-eliminar" onclick="eliminarJoya(this, 'Anillo Esmeralda Imperial')">Eliminar</button></td>
+                        </tr>
+                        <tr>
+                            <td>Collar Lágrima Verde</td>
+                            <td>Collares</td>
+                            <td>$ 920.000</td>
+                            <td><button class="btn-eliminar" onclick="eliminarJoya(this, 'Collar Lágrima Verde')">Eliminar</button></td>
+                        </tr>
+                        <tr>
+                            <td>Reloj Edición Muzo</td>
+                            <td>Relojes</td>
+                            <td>$ 2.400.000</td>
+                            <td><button class="btn-eliminar" onclick="eliminarJoya(this, 'Reloj Edición Muzo')">Eliminar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!--EMPLEADOS-->
+            <section id="empleados" class="seccion">
+                <h1>Equipo de <span>Trabajo</span></h1>
+
+                <form id="form-emp" class="formulario-inline">
+                    <input type="text" id="emp-nombre" placeholder="Nombre del empleado" required>
+                    <input type="text" id="emp-cargo" placeholder="Cargo" required>
+                    <button type="submit" class="btn-primario">Registrar</button>
+                </form>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cargo</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-emp">
+                        <tr>
+                            <td>Laura Gómez</td>
+                            <td>Asesora Comercial</td>
+                            <td><button class="btn-eliminar" onclick="eliminarEmpleado(this)">Eliminar</button></td>
+                        </tr>
+                        <tr>
+                            <td>Carlos Ruiz</td>
+                            <td>Cajero</td>
+                            <td><button class="btn-eliminar" onclick="eliminarEmpleado(this)">Eliminar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
