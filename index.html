@@ -2,14 +2,298 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>JoyaBOE - Selección de Módulo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JoyaBOE | Iniciar Sesión</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top right, #064e3b 0%, #090d16 45%, #05070c 100%);
+      color: #f8fafc;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #facc15, #d4af37, #fef08a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+      font-weight: 500;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .toggle-pass:hover {
+      color: #facc15;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.45);
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .demo-box {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #1e293b;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .demo-box p {
+      margin-bottom: 8px;
+      color: #cbd5e1;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .demo-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .demo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.6);
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .demo-item:hover {
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .demo-item span strong {
+      color: #facc15;
+    }
+
+    .demo-tag {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #0f172a;
+      color: #34d399;
+    }
+  </style>
 </head>
 <body>
-  <h1>Proyecto JoyaBOE</h1>
-  <ul>
-    <li><a href="./ppgboe/index.html">Entrar como Cliente</a></li>
-    <li><a href="./ppgboe-empleado/index.html">Entrar como Empleado</a></li>
-    <li><a href="./ppgboe-admin/index.html">Entrar como Administrador</a></li>
-  </ul>
+
+  <main class="login-card">
+    <div class="brand">
+      <span class="brand-badge">Bigote Esmeralda y Oro</span>
+      <h1>JoyaBOE</h1>
+      <p>Ingresa tus credenciales para acceder al portal</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" placeholder="Ej. cliente, empleado o admin" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <div class="input-wrapper">
+          <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+          <button type="button" class="toggle-pass" id="togglePass">Ver</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Iniciar Sesión</button>
+      <div class="error-msg" id="errorMsg">Usuario o contraseña incorrectos.</div>
+    </form>
+
+    <!-- Accesos rápidos para pruebas / sustentación -->
+    <div class="demo-box">
+      <p>Accesos de prueba (haz clic para rellenar):</p>
+      <div class="demo-list">
+        <div class="demo-item" onclick="autocompletar('cliente', 'joya2026')">
+          <span><strong>cliente</strong> / joya2026</span>
+          <span class="demo-tag">Cliente</span>
+        </div>
+        <div class="demo-item" onclick="autocompletar('empleado', 'taller2026')">
+          <span><strong>empleado</strong> / taller2026</span>
+          <span class="demo-tag">Empleado</span>
+        </div>
+        <div class="demo-item" onclick="autocompletar('admin', 'boe2026')">
+          <span><strong>admin</strong> / boe2026</span>
+          <span class="demo-tag">Admin</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Diccionario de usuarios, contraseñas y rutas de cada módulo
+    const cuentas = {
+      cliente: {
+        pass: "joya2026",
+        ruta: "./ppgboe/index.html"
+      },
+      empleado: {
+        pass: "taller2026",
+        ruta: "./ppgboe-empleado/index.html"
+      },
+      admin: {
+        pass: "boe2026",
+        ruta: "./ppgboe-admin/index.html"
+      }
+    };
+
+    const form = document.getElementById("loginForm");
+    const inputUsuario = document.getElementById("usuario");
+    const inputPassword = document.getElementById("password");
+    const errorMsg = document.getElementById("errorMsg");
+    const togglePass = document.getElementById("togglePass");
+
+    // Mostrar u ocultar contraseña
+    togglePass.addEventListener("click", () => {
+      const esOculta = inputPassword.type === "password";
+      inputPassword.type = esOculta ? "text" : "password";
+      togglePass.textContent = esOculta ? "Ocultar" : "Ver";
+    });
+
+    // Rellenar rápido al hacer clic en los cuadros de prueba
+    function autocompletar(user, pass) {
+      inputUsuario.value = user;
+      inputPassword.value = pass;
+      errorMsg.style.display = "none";
+    }
+
+    // Validar inicio de sesión y redirigir
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = inputUsuario.value.trim().toLowerCase();
+      const pass = inputPassword.value;
+
+      if (cuentas[user] && cuentas[user].pass === pass) {
+        errorMsg.style.display = "none";
+        window.location.href = cuentas[user].ruta;
+      } else {
+        errorMsg.style.display = "block";
+      }
+    });
+  </script>
+
 </body>
 </html>
